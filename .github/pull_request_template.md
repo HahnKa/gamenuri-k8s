@@ -2,7 +2,8 @@
 -
 
 ## Jira
-<!-- 작업 번호 -->
+<!-- 번호를 채우고, PR 제목은 [파트] 한 일 (GNR-번호) 로 씁니다. 예) [data] MariaDB StatefulSet 추가 (GNR-12) -->
+GNR-
 
 ## 확인
 - [ ] `kubectl diff -k`로 바뀌는 것을 봤다
