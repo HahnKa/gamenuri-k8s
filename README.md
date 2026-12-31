@@ -20,7 +20,7 @@
 | [k8s/5-traffic](k8s/5-traffic/) | Gateway, Istio 라우팅 | 예찬 |
 | [k8s/6-policy](k8s/6-policy/) | NetworkPolicy, mTLS, 접근 정책 | 예찬 |
 | [k8s/7-backup](k8s/7-backup/) | DB 백업, S3, 복원 | 수호 |
-| [secrets](secrets/) | 비밀값 예시 파일 | 각자 |
+| [secrets](secrets/) | 설정과 비밀값의 예시 파일 | 각자 |
 | [loadtest](loadtest/) | 부하테스트 | 준영 |
 | [docs](docs/) | 설계도, 시방서, 기록 | 함께 |
 

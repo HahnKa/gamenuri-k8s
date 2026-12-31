@@ -17,3 +17,5 @@ docker build -f deploy/docker/frontend.Dockerfile -t <harbor>/gamenuri/frontend:
 | frontend, kafka-connect, ops-tools, monstache, cadvisor, elasticsearch, kibana | `<이름>.Dockerfile` | 일부는 버전 인자가 필요함. 파일 윗부분 확인 |
 
 `ai-monitor`는 Swarm API를 읽는 부분이 있어 쿠버네티스에서는 일부 기능이 동작하지 않을 수 있습니다. 테스트 코드, 실험 코드, 문서는 가져오지 않았으니 필요하면 원본에서 확인합니다. 옮긴 뒤 이미지 빌드는 아직 해 보지 않았습니다.
+
+각 폴더 안의 README는 원본 그대로라 Docker Swarm/Compose 기준의 설명이 남아 있습니다. 쿠버네티스 설정은 [배포 순서](../docs/deploy-order.md)와 [secrets](../secrets/)를 따릅니다.
