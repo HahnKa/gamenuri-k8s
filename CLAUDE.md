@@ -13,7 +13,7 @@
 - `cluster/` 클러스터, `k8s/` 배포 YAML(번호가 설치 순서, 예외는 `docs/deploy-order.md`), `app/` 소스와 Dockerfile, `secrets/` 예시 파일, `loadtest/`, `docs/`
 
 ## Git
-- `main`에 직접 push하지 않고 PR로 합칩니다(Merge commit). 팀원 1명의 승인이 필요합니다.
+- `main`에 직접 push하지 않고 PR로 합칩니다(Merge commit). 작성자가 아닌 팀원 1명의 승인이 필요합니다. 저장소 소유자가 올린 PR은 예외이고, 팀원 PR은 소유자가 확인해 합치면 승인으로 칩니다.
 - 브랜치 `<파트>/GNR-번호-설명`, 커밋·PR 제목 `[파트] 한 일 (GNR-번호)`. 파트는 `README.md` 참고
 - PR과 커밋에 Claude 세션 링크를 넣지 않습니다.
 
