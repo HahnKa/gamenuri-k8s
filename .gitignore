@@ -20,6 +20,8 @@ admin.conf
 *.sql.gz
 *.archive
 *.archive.gz
+*.bson
+dump/
 *.zip
 refiner-state/
 

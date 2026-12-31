@@ -7,6 +7,7 @@
 | [decisions.md](decisions.md) | 결정 기록 |
 | [git-strategy.md](git-strategy.md) | Git 전략 |
 | [deploy-order.md](deploy-order.md) | 배포 순서와 예외 |
+| [review-todo.md](review-todo.md) | 검토해야 할 것 |
 | [design/](design/) | 설계도 |
 | [spec/](spec/) | 명세서(기능, API, 토픽, 메시지 형식) |
 | [build-spec/](build-spec/) | 시방서 |
