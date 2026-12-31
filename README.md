@@ -39,7 +39,7 @@ YAML을 넣을 때 폴더마다 `kustomization.yaml`을 두고 `kubectl apply -k
 - 브랜치: `<파트>/<지라번호>-<설명>` 예) `data/GNR-12-mariadb`
 - 커밋, PR 제목: `[파트] 한 일 (지라번호)` 예) `[data] MariaDB StatefulSet 추가 (GNR-12)`
 - 파트: `base` `data` `pipeline` `apps` `traffic` `policy` `monitoring` `backup` `loadtest` `docs`
-- 자기 폴더만 고친 PR은 본인이 합치고, `0-base`와 `5-policy`는 다른 한 명이 보고 합칩니다.
+- 모든 PR은 작성자가 아닌 팀원 1명 이상이 승인해야 합칠 수 있습니다.
 - `kubectl edit`로 고친 것도 바로 YAML에 옮깁니다.
 
 ## 올리지 않는 것
