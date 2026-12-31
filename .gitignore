@@ -14,9 +14,9 @@ credentials/
 admin.conf
 *kubeconfig*
 
-# DB 덤프 (회원 데이터가 있음). 초기화용 .sql만 k8s/1-data 아래에 허용
+# DB 덤프 (회원 데이터가 있음). 초기화용 .sql만 k8s/2-data 아래에 허용
 *.sql
-!k8s/1-data/**/*.sql
+!k8s/2-data/**/*.sql
 *.sql.gz
 *.archive
 *.archive.gz
@@ -28,3 +28,15 @@ refiner-state/
 Thumbs.db
 .idea/
 .vscode/
+
+# 개인 도구 설정
+.serena/
+.claude/settings.local.json
+CLAUDE.local.md
+.mcp.json
+
+# 빌드 산출물
+node_modules/
+dist/
+__pycache__/
+.venv/
