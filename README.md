@@ -33,6 +33,8 @@ YAML을 넣을 때 폴더마다 `kustomization.yaml`을 두고 `kubectl apply -k
 
 ## Git 규칙
 
+작업 흐름, 태그, 되돌리는 방법은 [Git 전략](docs/git-strategy.md)에 있습니다.
+
 - `main`에 직접 push하지 않고 PR로 합칩니다. 합치기 방식은 Merge commit입니다.
 - 브랜치: `<파트>/<지라번호>-<설명>` 예) `data/GNR-12-mariadb`
 - 커밋, PR 제목: `[파트] 한 일 (지라번호)` 예) `[data] MariaDB StatefulSet 추가 (GNR-12)`
