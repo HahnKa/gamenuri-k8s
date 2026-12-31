@@ -28,9 +28,9 @@
 git switch main && git pull
 git switch -c data/GNR-12-mariadb
 # YAML 작성
-kubectl diff -k k8s/1-data
-kubectl apply -k k8s/1-data
-git add k8s/1-data && git commit -m "[data] MariaDB StatefulSet 추가 (GNR-12)"
+kubectl diff -k k8s/2-data
+kubectl apply -k k8s/2-data
+git add k8s/2-data && git commit -m "[data] MariaDB StatefulSet 추가 (GNR-12)"
 git push -u origin data/GNR-12-mariadb
 ```
 
@@ -46,7 +46,7 @@ git push -u origin data/GNR-12-mariadb
 |---|---|
 | 자기 폴더, 문서 | 팀원 아무나 1명 |
 | 다른 사람 폴더 | 그 폴더 담당 |
-| `k8s/0-base`, `k8s/5-policy` | 영향을 받는 파트의 담당 |
+| `k8s/0-base`, `k8s/6-policy` | 영향을 받는 파트의 담당 |
 | DB 볼륨, StatefulSet의 저장소 설정, 삭제 작업 | 수호. 수호가 올린 PR은 예찬. 백업이 있는지 먼저 봄 |
 
 GitHub이 막는 것은 "승인 1명"까지입니다. 누가 승인하는지는 팀 약속입니다.

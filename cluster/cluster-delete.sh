@@ -30,7 +30,7 @@ timeout 90 ansible -i "$INV" all -b -m ping -T 10 -o
 echo "== 2. Headlamp, 관제 도구 회수"
 # 이미 지웠거나 클러스터가 고장 나 접속이 안 돼도, 3번에서 클러스터째 지우므로 계속 진행
 if kubectl --request-timeout=10s get nodes >/dev/null 2>&1; then
-  timeout 180 "$REPO/../k8s/6-monitoring/delete.sh" || echo "일부를 지우지 못했습니다. 클러스터째 지우므로 계속합니다."
+  timeout 180 "$REPO/../k8s/1-monitoring/delete.sh" || echo "일부를 지우지 못했습니다. 클러스터째 지우므로 계속합니다."
 else
   echo "클러스터에 접속할 수 없어 건너뜁니다."
 fi

@@ -34,7 +34,7 @@ install -m 600 "$ART/admin.conf" "$KUBECONFIG"
 echo "클러스터 설치까지 $((SECONDS / 60))분 $((SECONDS % 60))초"
 
 echo "=== 3/3 관제 도구, Headlamp 설치"
-"$REPO/../k8s/6-monitoring/deploy.sh"
+"$REPO/../k8s/1-monitoring/deploy.sh"
 echo "파드가 뜰 때까지 기다립니다 (최대 10분)"
 kubectl wait --for=condition=Available deployment --all -A --timeout=600s
 

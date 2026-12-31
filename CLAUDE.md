@@ -10,7 +10,7 @@
 - Harbor는 클러스터 밖 VM. 자세한 것은 `cluster/vm-setup.md`
 
 ## 폴더
-- `cluster/` 클러스터, `k8s/` 배포 YAML(번호가 설치 순서), `app/` 소스와 Dockerfile, `secrets/` 예시 파일, `loadtest/`, `docs/`
+- `cluster/` 클러스터, `k8s/` 배포 YAML(번호가 설치 순서, 예외는 `docs/deploy-order.md`), `app/` 소스와 Dockerfile, `secrets/` 예시 파일, `loadtest/`, `docs/`
 
 ## Git
 - `main`에 직접 push하지 않고 PR로 합칩니다(Merge commit). 팀원 1명의 승인이 필요합니다.

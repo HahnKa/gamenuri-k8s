@@ -6,19 +6,19 @@
 
 ## 폴더
 
-`k8s/` 아래 번호가 설치 순서입니다. 담당은 팀 확정 전입니다.
+`k8s/` 아래 번호가 설치 순서입니다. 예외는 [배포 순서](docs/deploy-order.md)에 있습니다. 담당은 팀 확정 전입니다.
 
 | 폴더 | 내용 | 담당(안) |
 |---|---|---|
 | [cluster](cluster/) | 클러스터 설치와 회수 | 예찬 |
 | [app](app/) | 서비스 소스와 Dockerfile | 시영 |
 | [k8s/0-base](k8s/0-base/) | 네임스페이스, 자원 한도, 팀원 권한 | 예찬 |
-| [k8s/1-data](k8s/1-data/) | DB, Kafka, Elasticsearch | 수호 |
-| [k8s/2-pipeline](k8s/2-pipeline/) | kafka-connect, refiner, monstache, 수집 | 시영 |
-| [k8s/3-apps](k8s/3-apps/) | frontend, backend, ai-monitor | 시영 |
-| [k8s/4-traffic](k8s/4-traffic/) | Gateway, Istio 라우팅 | 예찬 |
-| [k8s/5-policy](k8s/5-policy/) | NetworkPolicy, mTLS, 접근 정책 | 예찬 |
-| [k8s/6-monitoring](k8s/6-monitoring/) | exporter, 경보, 대시보드 | 준영 |
+| [k8s/1-monitoring](k8s/1-monitoring/) | exporter, 경보, 대시보드 | 준영 |
+| [k8s/2-data](k8s/2-data/) | DB, Kafka, Elasticsearch | 수호 |
+| [k8s/3-pipeline](k8s/3-pipeline/) | kafka-connect, refiner, monstache, 수집 | 시영 |
+| [k8s/4-apps](k8s/4-apps/) | frontend, backend, ai-monitor | 시영 |
+| [k8s/5-traffic](k8s/5-traffic/) | Gateway, Istio 라우팅 | 예찬 |
+| [k8s/6-policy](k8s/6-policy/) | NetworkPolicy, mTLS, 접근 정책 | 예찬 |
 | [k8s/7-backup](k8s/7-backup/) | DB 백업, S3, 복원 | 수호 |
 | [secrets](secrets/) | 비밀값 예시 파일 | 각자 |
 | [loadtest](loadtest/) | 부하테스트 | 준영 |
