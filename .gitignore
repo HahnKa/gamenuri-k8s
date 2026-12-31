@@ -1,0 +1,30 @@
+# 비밀값
+.env
+*.env
+.env.*
+!*.env.example
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials/
+
+# 클러스터 접속 설정
+admin.conf
+*kubeconfig*
+
+# DB 덤프 (회원 데이터가 있음). 초기화용 .sql만 k8s/1-data 아래에 허용
+*.sql
+!k8s/1-data/**/*.sql
+*.sql.gz
+*.archive
+*.archive.gz
+*.zip
+refiner-state/
+
+# OS, IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
