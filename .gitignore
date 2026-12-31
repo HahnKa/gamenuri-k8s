@@ -28,3 +28,15 @@ refiner-state/
 Thumbs.db
 .idea/
 .vscode/
+
+# 개인 도구 설정
+.serena/
+.claude/settings.local.json
+CLAUDE.local.md
+.mcp.json
+
+# 빌드 산출물
+node_modules/
+dist/
+__pycache__/
+.venv/

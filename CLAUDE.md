@@ -1,0 +1,25 @@
+# gamenuri-k8s 공통 지침
+
+모든 답변은 한국어로 합니다. 겜누리(게임 가격 비교 서비스)를 Docker에서 쿠버네티스로 옮깁니다. 발표·제출일은 2027-01-13입니다.
+
+## 범위
+- 1/13까지 **앱 코드 수정과 CI/CD는 하지 않습니다**(CI/CD는 3번째 프로젝트). 배포에 필요한 설정 수정은 됩니다.
+
+## 환경
+- control plane 3 + worker 5 + lb 1, Kubespray v2.32.0, 클러스터 DNS 도메인은 `cluster-team3.local`
+- Harbor는 클러스터 밖 VM. 자세한 것은 `cluster/vm-setup.md`
+
+## 폴더
+- `cluster/` 클러스터, `k8s/` 배포 YAML(번호가 설치 순서), `app/` 소스와 Dockerfile, `secrets/` 예시 파일, `loadtest/`, `docs/`
+
+## Git
+- `main`에 직접 push하지 않고 PR로 합칩니다(Merge commit). 팀원 1명의 승인이 필요합니다.
+- 브랜치 `<파트>/GNR-번호-설명`, 커밋·PR 제목 `[파트] 한 일 (GNR-번호)`. 파트는 `README.md` 참고
+- PR과 커밋에 Claude 세션 링크를 넣지 않습니다.
+
+## 하지 말 것
+- 비밀번호, API 키, 토큰, `admin.conf`, DB 덤프(회원 데이터 있음)를 커밋하지 않습니다. 공개 저장소입니다.
+- 삭제·초기화처럼 되돌릴 수 없는 명령(`cluster-delete.sh`, `kubectl delete`로 PVC·네임스페이스 삭제, DB `DROP`, 토픽 삭제)은 실행 전에 사용자에게 확인합니다.
+
+## 기록
+- 결정은 `docs/decisions.md`, 작업은 `docs/work-logs/날짜-이름.md`

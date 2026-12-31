@@ -83,8 +83,6 @@ git tag -a v0.1-screen -m "겜누리 화면 확인" && git push origin v0.1-scre
 - DB 데이터는 Git으로 돌아가지 않습니다. 백업에서 복원합니다.
 - 급해서 `kubectl`로 먼저 고쳤으면 그날 안에 YAML과 PR로 남깁니다.
 
-## 저장소가 두 개 이상 바뀔 때
+## 순서가 있는 변경
 
-클러스터 쪽을 먼저 합치고 적용합니다. 예를 들어 Longhorn은 `k8s-team3`에서 먼저 설치하고, 그 StorageClass를 쓰는 DB YAML을 여기에 합칩니다. PR 본문에는 짝이 되는 PR 링크를 적습니다.
-
-이미지는 `gamenuri-mirror`에서 빌드해 Harbor에 올린 뒤, 여기서 이미지 버전을 바꾸는 PR을 올립니다.
+아래에 필요한 것을 먼저 합치고 적용합니다. 예를 들어 Longhorn을 먼저 설치하고, 그 StorageClass를 쓰는 DB YAML을 합칩니다. PR 본문에 먼저 필요한 PR 링크를 적습니다.
