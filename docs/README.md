@@ -4,6 +4,8 @@
 
 | 위치 | 내용 |
 |---|---|
+| [requirements.md](requirements.md) | 요구사항 |
+| [migration-notes.md](migration-notes.md) | 옮길 때 주의할 것 |
 | [decisions.md](decisions.md) | 결정 기록 |
 | [git-strategy.md](git-strategy.md) | Git 전략 |
 | [deploy-order.md](deploy-order.md) | 배포 순서와 예외 |

@@ -26,6 +26,17 @@
 
 ## 복원할 때
 
+덤프는 도커 프로젝트 압축 파일(`4팀_겜누리.zip`) 안의 `4.데이터/2026-12-17.zip`입니다(2026-12-17 17:23 KST 시점). **회원 데이터가 들어 있으니 Git에 올리지 않습니다.**
+
+| 파일 | 넣는 곳 |
+|---|---|
+| `mariadb.sql.gz` (약 20MB) | MariaDB `gamenuri` |
+| `mongo.archive.gz` (약 216MB) | MongoDB `gamenuri_raw` (`mongorestore --drop`) |
+| `refiner-state/` 2개 | refiner의 `/state` |
+| `SHA256SUMS` | 넣기 전에 `sha256sum -c`로 확인 |
+
+압축과 체크섬은 확인했고 DB에 실제로 복원해 보지는 않았습니다. [도커 때 복원 스크립트](../k8s/7-backup/restore-reference/restore.sh)는 `docker exec` 방식이라 `kubectl exec -i`로 바꿔야 합니다. API 키가 없으면 수집 CronJob을 켜지 않고 덤프 데이터만 씁니다.
+
 1. MongoDB 복제 세트 구성, DB 계정과 테이블, Elasticsearch 인덱스, Kafka 토픽을 먼저 만듭니다.
 2. monstache를 끈 채 MariaDB와 MongoDB에 덤프를 넣습니다.
 3. refiner 상태 파일을 refiner의 PVC에 넣고 refiner를 시작합니다.
