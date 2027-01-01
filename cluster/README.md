@@ -37,5 +37,7 @@ lb의 tmux 안에서 실행합니다.
 ```
 
 - 이 저장소로 옮긴 스크립트는 **아직 실제 클러스터에서 실행해 보지 않았습니다.** 첫 배포 전에 스냅샷을 찍습니다.
+- Secret은 etcd에 암호화해 저장합니다. 키는 처음 설치할 때 lb의 `~/kubespray/inventory/team3-5w/credentials/kube_encrypt_token.creds`에 생깁니다. **etcd 스냅샷을 복원할 때 필요하므로** 따로 보관하고, Git이나 스냅샷과 같은 곳(S3 버킷)에는 올리지 않습니다.
+- 이미 떠 있는 클러스터에 암호화를 켜면 그전에 만든 Secret은 다시 저장해야 암호화됩니다(`kubectl get secrets -A -o json | kubectl replace -f -`). 새로 설치하면 필요 없습니다.
 - MetalLB IP는 지금 `192.168.0.230` 1개입니다(`kubespray/team3-5w/group_vars/k8s_cluster/zz-team3.yml`). 바꿀 때는 이 파일의 `ip_range`를 고치고, 떠 있는 클러스터는 `kubectl -n metallb-system edit ipaddresspool primary`로 고칩니다. 문서와 설정에 적힌 `.230`도 함께 바꿉니다.
 - 구축 때의 워크북, 그림, 문제 해결 기록은 [k8s-team3](https://github.com/HahnKa/k8s-team3)에 있습니다.

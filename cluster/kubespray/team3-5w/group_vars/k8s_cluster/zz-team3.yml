@@ -20,3 +20,7 @@ metallb_config:
     - primary
 # 노드 로컬 디스크 StorageClass(준영 요청, KAN-20)
 local_path_provisioner_enabled: true
+# Secret을 etcd에 암호화해 저장(기본값은 평문). 키는 lb의 inventory/team3-5w/credentials/에 생김
+kube_encrypt_secret_data: true
+# Gateway API CRD 설치(Istio 입구에 필요)
+gateway_api_enabled: true
