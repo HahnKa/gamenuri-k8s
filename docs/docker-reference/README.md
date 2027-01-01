@@ -11,6 +11,20 @@
 | `겜누리_시방서.xlsx` | 서비스별 자원 예약과 상한, 부하 시험 결과, 합격 기준, 남은 과제 |
 | `docker-stack.yml`, `docker-stack.local-lite.yml` | 서비스 구성의 원본과 작은 버전 |
 
+## 구성 요약 (`docker-stack.yml`)
+
+서비스 52개 = 계속 도는 것 41개 + 정해진 때만 도는 작업 11개(수집 8, `connect-apply`, `backend-alerts`, `backup`). secret 28개, config 11개, 네트워크 5개(`front`, `back`, `kafka`, `db`, `mon`), 볼륨 22개입니다.
+
+| 묶음 | 서비스 |
+|---|---|
+| 프론트 | `frontend` (nginx + React, API 게이트웨이 겸용) |
+| 백엔드 (이미지 1개) | `user-svc`, `game-svc`, `price-svc`, `review-svc`, `event-svc` (`SERVICE_DOMAINS`로 구분) |
+| DB | `mariadb-pr`, `mariadb-re`, `mongodb-pr`, `mongo-se1`, `mongo-se2`, `valkey`, `elasticsearch` |
+| 파이프라인 | `kafka1`~`5`, `kafka-connect`, `refiner`, `monstache`, `es-users-sync` |
+| 운영 | `prometheus`, `alertmanager`, `loki`, `alloy`, `ai-monitor`, `kibana`, `portainer`, exporter들, `swarm-cronjob` 등 |
+
+`portainer`와 `swarm-cronjob`은 옮기지 않습니다(Headlamp, CronJob으로 대체).
+
 ## 옮길 때 참고할 값 (시방서)
 
 - 메모리 예약/상한: frontend 64M/128M, API 5개 각 160M/512M, MariaDB 640M/1G, MongoDB 640M/1G, Elasticsearch 2560M/3G

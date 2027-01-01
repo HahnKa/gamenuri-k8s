@@ -37,5 +37,5 @@ lb의 tmux 안에서 실행합니다.
 ```
 
 - 이 저장소로 옮긴 스크립트는 **아직 실제 클러스터에서 실행해 보지 않았습니다.** 첫 배포 전에 스냅샷을 찍습니다.
-- MetalLB IP는 지금 `192.168.0.230` 1개입니다(`kubespray/team3-5w/group_vars/k8s_cluster/zz-team3.yml`).
+- MetalLB IP는 지금 `192.168.0.230` 1개입니다(`kubespray/team3-5w/group_vars/k8s_cluster/zz-team3.yml`). 바꿀 때는 이 파일의 `ip_range`를 고치고, 떠 있는 클러스터는 `kubectl -n metallb-system edit ipaddresspool primary`로 고칩니다. 문서와 설정에 적힌 `.230`도 함께 바꿉니다.
 - 구축 때의 워크북, 그림, 문제 해결 기록은 [k8s-team3](https://github.com/HahnKa/k8s-team3)에 있습니다.
