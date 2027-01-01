@@ -26,6 +26,15 @@
 - [ ] 기존에 설치한 것을 지우고 새로 설치할지는 인프라 개선안을 정한 뒤 결정합니다. 지우면 저장된 지표와 로그가 없어집니다.
 - [ ] 관제 도구는 바뀔 수 있습니다. 전용 대시보드를 따로 설계하고 있습니다.
 
+## cAdvisor와 ai-monitor (GNR-64)
+
+2027-01-01에 추가했습니다. 기록만 하고 코드와 Dockerfile은 지우거나 바꾸지 않았습니다.
+
+- [ ] cAdvisor는 kubelet에 들어 있는 것(`/metrics/cadvisor`)을 씁니다. 지금 Prometheus 설정에 `cadvisor` 수집이 있어 별도 이미지는 필요 없습니다.
+- [ ] 도커 때의 대시보드와 경보 규칙(`k8s/1-monitoring/gamenuri/`)은 도커 라벨과 `job="cadvisor"` 기준입니다. 파드, 네임스페이스 라벨로 바꿔야 합니다.
+- [ ] 지금 `cadvisor` 수집은 CPU, 메모리 사용량, 네트워크 지표만 남깁니다. 옛 규칙이 쓰는 `container_last_seen`, `container_oom_events_total`, `container_spec_memory_limit_bytes`는 버려지므로, 필요하면 남길 목록을 늘리거나 kube-state-metrics 지표로 바꿉니다.
+- [ ] ai-monitor는 그대로 쓰지 않고 준영이 새로 만들 가능성이 큽니다(확정 아님). 확정되면 위의 ai-monitor 설정 항목은 필요 없어집니다.
+
 ## 아직 확인하지 않은 것
 
 - [ ] 옮긴 배포, 회수 스크립트를 실제 환경에서 실행
