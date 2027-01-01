@@ -6,9 +6,9 @@
 
 ## 폴더
 
-`k8s/` 아래 번호가 설치 순서입니다. 예외는 [배포 순서](docs/deploy-order.md)에 있습니다. 담당은 팀 확정 전입니다.
+`k8s/` 아래 번호가 설치 순서입니다. 예외는 [배포 순서](docs/deploy-order.md)에 있습니다. 폴더마다 주 담당이 한 명이고, 세부 작업의 담당자는 지라에 적습니다.
 
-| 폴더 | 내용 | 담당(안) |
+| 폴더 | 내용 | 주 담당 |
 |---|---|---|
 | [cluster](cluster/) | 클러스터 설치와 회수 | 예찬 |
 | [app](app/) | 서비스 소스와 Dockerfile | 시영 |
@@ -22,10 +22,20 @@
 | [k8s/7-backup](k8s/7-backup/) | DB 백업, S3, 복원 | 수호 |
 | [secrets](secrets/) | 설정과 비밀값의 예시 파일 | 각자 |
 | [loadtest](loadtest/) | 부하테스트 | 준영 |
-| [docs](docs/) | 설계도, 시방서, 기록 | 함께 |
+| [docs](docs/) | 설계도, 시방서, 기록 | 함께 (시방서는 준영) |
 
 겜누리 YAML을 넣을 때 폴더마다 `kustomization.yaml`을 두고 `kubectl apply -k k8s/<폴더>`로 설치합니다.
 이미지 버전은 `kustomization.yaml`의 `images`에만 적고 `latest`는 쓰지 않습니다.
+
+## 역할분담
+
+| 담당 | 맡은 것 |
+|---|---|
+| 예찬 | 클러스터·네트워크, Istio, 보안, Git·Harbor |
+| 시영 | frontend·백엔드·AI·파이프라인 배포 (코드 개발 아님) |
+| 수호 | DB, Kafka, Longhorn, 백업 |
+| 준영 | 모니터링, 부하테스트, 시방서 |
+| 함께 | 설계도, 통합 테스트, 시연 영상, 발표 |
 
 ## Git 규칙
 
