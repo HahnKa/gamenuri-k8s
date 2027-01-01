@@ -35,6 +35,8 @@ set_line() {  # 파일, 키, 값
 set_line "$ALL" apiserver_loadbalancer_domain_name "\"$NAME\""
 set_line "$ALL" etcd_metrics_port 2381                  # etcd 상태 수집
 set_line "$K8S" local_path_provisioner_enabled true     # 관제 데이터 저장소
+set_line "$K8S" kube_encrypt_secret_data true           # Secret 암호화 저장
+set_line "$K8S" gateway_api_enabled true                # Gateway API CRD
 
 echo "== 3. lb에 node-exporter 설치"
 # lb는 클러스터 밖이라 deploy.sh의 DaemonSet이 뜨지 않음
