@@ -14,3 +14,4 @@
 | 2027-01-02 | 텍스트 파일은 `.gitattributes`로 모두 LF로 받음. `.editorconfig`는 만들지 않음 | Windows에서 받은 파일을 Linux로 옮길 때 CRLF가 따라가지 않게 함 |
 | 2027-01-02 | PR 본문에 "Generated with Claude Code" 줄을 넣지 않음 | |
 | 2027-01-02 | 클러스터 설치 값에서 Secret 저장 암호화와 Gateway API CRD 설치를 켬 | etcd 스냅샷에 비밀값이 평문으로 남지 않게 함. Istio 입구에 CRD가 필요 |
+| 2027-01-03 | 지라 자동화 "풀리퀘스트를 만들면 → 진행 중"은 PR 제목에 `(GNR-번호)`가 있는 작업만 바꿈 | 본문에 참고로 적은 다른 작업까지 "진행 중"이 되지 않게 함 |
